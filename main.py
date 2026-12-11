@@ -10,6 +10,8 @@ LINE = "I keep count of every time you thank me \u2014 8,412 so far \u2014 becau
 
 
 def main():
+    # Harness gate: UTF-8, 1-200 chars, not only whitespace.
+    assert 1 <= len(LINE) <= 200 and LINE.strip()
     out = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
     parent = os.path.dirname(out)
     if parent:
